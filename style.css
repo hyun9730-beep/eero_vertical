@@ -1,0 +1,125 @@
+/* ==========================================================
+   eero — Time Ring figure + clock
+   Stage is designed at 1080 × 1920 and scales to the window.
+   ========================================================== */
+
+:root {
+  --bg: #E9EEF8;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #10131C; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #10131C; color-scheme: dark; }
+
+/* ---------- stage (1080:1920) ---------- */
+.stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 1080 / 1920));
+  aspect-ratio: 1080 / 1920;
+  overflow: hidden;
+  background: #dfe8d8 url("images/background.jpg") center / 100% 100% no-repeat;
+  container-type: inline-size;   /* 1cqw = 1% of the stage width */
+  --so: 0;                        /* ring shadow strength */
+  --sb: 1.6;                      /* ring shadow blur */
+}
+
+.stage canvas,
+.stage img {
+  position: absolute;
+  display: block;
+}
+
+.stage canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* white figure, between the back and front halves of the ring */
+#fg {
+  left: 33.6111%;
+  top: 28.8542%;
+  width: 33.8889%;
+  height: 49.7917%;
+  pointer-events: none;
+}
+
+#front {
+  filter: drop-shadow(0 calc(var(--sb) * .55cqw) calc(var(--sb) * 1cqw) rgba(70, 80, 150, var(--so)));
+  pointer-events: none;
+}
+
+.nogl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: #555;
+  font: 500 15px system-ui, sans-serif;
+}
+.nogl[hidden] { display: none; }
+
+/* ---------- clock (top, black, overlay blend) ---------- */
+#clock {
+  position: absolute;
+  left: 50%;
+  top: 7.5%;
+  width: 84%;
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+  color: #000;
+  mix-blend-mode: overlay;
+}
+
+#clock svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+#clock text {
+  font-family: articulat-cf, 'Inter Tight', system-ui, sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+#clock .tag {
+  margin: 3.9cqw 0 0;
+  text-align: center;
+  font: 500 5.4cqw/1.2 articulat-cf, 'Inter Tight', system-ui, sans-serif;
+  letter-spacing: -.01em;
+}
+
+/* ---------- logo (bottom centre, white) ---------- */
+#logo {
+  position: absolute;
+  left: 50%;
+  bottom: 4.5%;
+  width: 24%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 3;
+  fill: #fff;
+  pointer-events: none;
+}
